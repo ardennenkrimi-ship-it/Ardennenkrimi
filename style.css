@@ -1,140 +1,120 @@
-/* Aufbau: dunkler Nebel-Ton, viel Ruhe, Bücher als ruhige Reihe; ein moosgrüner Akzent wie Flussstein */
+/* Elise d'Our - Farben aus dem Umschlag von "Schatten über der Our":
+   Nachthimmel, Papier, Abendlicht, Rot. Bewusst nur dunkel. Keine fremden Schriftserver. */
 :root {
-  --grund: #15191c;
-  --grund-2: #1d2327;
-  --nebel: #d9dedf;
-  --nebel-leise: #9aa4a8;
-  --moos: #a7b89a;
-  --linie: #2c3439;
-  --max: 1060px;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
+  --nacht: #0e1213;
+  --tief: #090c0d;
+  --ufer: #171e1e;
+  --papier: #ece5d6;
+  --leise: #aab0aa;
+  --licht: #dfb267;
+  --rot: #b3211f;
+  --linie: #2b3433;
+  --buch: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "Noto Serif", Georgia, serif;
+  --text: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  --rand: max(5vw, 20px);
 }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--nacht); color: var(--papier); font: 17px/1.7 var(--text); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--buch); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); }
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: var(--licht); text-underline-offset: 4px; }
+a:hover { color: var(--papier); }
+a:focus-visible { outline: 2px solid var(--licht); outline-offset: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--rand); }
+.sprung { position: absolute; left: -9999px; }
+.sprung:focus { left: 12px; top: 12px; z-index: 9; background: var(--nacht); padding: 10px 16px; }
+.leise { color: var(--leise); font-size: .95rem; }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  margin: 0; background: var(--grund); color: var(--nebel);
-  font-family: var(--sans); font-size: 18px; line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-img { max-width: 100%; height: auto; display: block; }
-a { color: var(--moos); text-underline-offset: 3px; }
-a:hover { color: var(--nebel); }
-a:focus-visible { outline: 2px solid var(--moos); outline-offset: 3px; }
+/* Kopf */
+.kopf { background: var(--tief); }
+.kopf .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; padding-block: 12px; }
+.marke { font: 1.5rem/1.2 var(--buch); color: var(--papier); text-decoration: none; padding-block: 8px; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.nav a { color: var(--leise); text-decoration: none; padding-block: 9px; }
+.nav a:hover { color: var(--papier); }
 
-.wrap {
-  max-width: var(--max); margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-}
-.schmal { max-width: 720px; }
+/* Einstieg: der Baumstamm am linken Bildrand läuft ins Dunkel */
+.einstieg { position: relative; background: var(--tief); min-height: min(720px, 86vh); display: grid; align-items: center; overflow: hidden; }
+.einstieg > img { position: absolute; inset: 0 0 0 auto; width: 62%; height: 100%; object-fit: cover; object-position: 50% 62%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+.einstieg .wrap { position: relative; width: 100%; padding-block: 72px; }
+.einstieg h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); line-height: 1.05; margin-bottom: 24px; }
+.einstieg p { max-width: 25em; font-size: 1.12rem; text-shadow: 0 0 14px var(--tief); }
 
-.kopf { border-bottom: 1px solid var(--linie); }
-.kopf .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 20px 16px; }
-.marke { font-family: var(--serif); font-size: 1.35rem; color: var(--nebel); text-decoration: none; letter-spacing: .02em; }
-.nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.nav a { color: var(--nebel-leise); text-decoration: none; font-size: .95rem; }
-.nav a:hover { color: var(--nebel); }
+.knopf { display: inline-block; padding: 10px 22px; margin: 8px 10px 0 0; border: 1px solid var(--leise); color: var(--papier); text-decoration: none; }
+.knopf:hover { border-color: var(--licht); color: var(--licht); }
+.knopf.voll { background: var(--rot); border-color: var(--rot); color: #fff; }
+.knopf.voll:hover { background: #cb2d2a; border-color: #cb2d2a; color: #fff; }
 
-section { padding-block: 64px; }
+section { padding-block: clamp(56px, 8vw, 104px); scroll-margin-top: 0; }
+.ufer { background: var(--ufer); }
+.tief { background: var(--tief); }
 
-.einstieg {
-  padding-block: 110px 90px;
-  background:
-    radial-gradient(ellipse 70% 60% at 75% 30%, rgba(217,222,223,.10), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 15% 85%, rgba(167,184,154,.08), transparent 70%),
-    var(--grund);
-}
-.ort { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--moos); margin: 0 0 22px; }
-.einstieg h1 {
-  font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 7vw, 5rem);
-  line-height: 1.02; margin: 0 0 30px; letter-spacing: -.01em; text-wrap: balance;
-}
-.lead { max-width: 34em; font-size: 1.15rem; color: var(--nebel-leise); margin: 0; }
+/* Das neue Buch */
+.neu .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(36px, 7vw, 96px); align-items: center; }
+.neu img { width: 100%; max-width: 420px; box-shadow: 0 30px 60px -20px #000; }
+.neu h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); margin-bottom: 8px; }
+.stand { color: var(--licht); margin-bottom: 14px; }
+.unterzeile { font: italic 1.18rem/1.5 var(--buch); color: var(--leise); margin-bottom: 22px; }
 
-.neu { background: var(--grund-2); border-block: 1px solid var(--linie); }
-.neu-raster { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 56px; align-items: start; }
+/* Bücher */
+.buch { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 72px); padding-block: 52px; border-top: 1px solid var(--linie); }
+.buch > img { width: 220px; box-shadow: 0 20px 40px -18px #000; }
+.buch h2 { margin-bottom: 8px; }
+.uebersetzungen { padding-top: 0; }
+.uebersetzungen .buch { align-items: center; padding-bottom: 0; }
+.buch h3 { margin-bottom: 6px; }
+.buch .stand { margin-bottom: 6px; font-size: .95rem; }
+.kopfzeile { margin-bottom: 40px; }
+.kopfzeile p { margin-top: 10px; }
+blockquote { margin: 22px 0; max-width: 34em; font: italic 1.3rem/1.5 var(--buch); color: var(--papier); }
+.hinweis { border-top: 1px solid var(--linie); padding-top: 24px; margin: 0; max-width: none; }
 
-.titel { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: 0 0 8px; text-wrap: balance; }
-.art { font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; color: var(--moos); margin: 0 0 10px; }
-.art a { color: inherit; text-decoration: none; }
-.buch-text { min-width: 0; }
-.buch-text h2, .buch-text h3 { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
-.unterzeile { font-family: var(--serif); font-style: italic; color: var(--nebel-leise); margin: 0 0 22px; font-size: 1.1rem; }
-.buch-text p { max-width: 38em; margin: 0 0 1em; }
-.meta { font-size: .88rem; color: var(--nebel-leise); }
-blockquote {
-  margin: 8px 0 22px; padding-left: 18px; border-left: 2px solid var(--moos);
-  font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--nebel); max-width: 34em;
-}
+/* Genre */
+.zwei { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(36px, 7vw, 96px); }
+.merkmale { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(36px, 7vw, 96px); margin: 56px 0 0; }
+.merkmale dt { font: 1.4rem/1.3 var(--buch); margin-bottom: 6px; }
+.merkmale dd { margin: 0; color: var(--leise); max-width: 46ch; }
 
-.buch { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 48px; padding-block: 48px; border-top: 1px solid var(--linie); }
-#buecher .titel { margin-bottom: 24px; }
+.portraet { width: 100%; max-width: 400px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
+.elise h2 { margin-bottom: 24px; }
+.elise .zwei { align-items: center; }
 
-.cover {
-  aspect-ratio: 2 / 3; max-width: 100%; border-radius: 2px; overflow: hidden;
-  background: var(--grund-2); box-shadow: 0 18px 40px -16px rgba(0,0,0,.7);
-}
-.cover img { width: 100%; height: 100%; object-fit: cover; }
-.cover-text { display: flex; flex-direction: column; justify-content: space-between; padding: 24px 20px; border: 1px solid var(--linie); }
-.cover-text .t { font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; }
-.cover-text .a { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--nebel-leise); }
-
-.knopf {
-  display: inline-block; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--nebel-leise);
-  color: var(--nebel); text-decoration: none; font-size: .95rem; margin-top: 6px;
-}
-.knopf:hover { border-color: var(--nebel); }
-.knopf.voll { background: var(--nebel); color: var(--grund); border-color: var(--nebel); }
-.knopf.voll:hover { background: var(--moos); border-color: var(--moos); color: var(--grund); }
-
-.hinweis { font-size: .85rem; color: var(--nebel-leise); border-top: 1px solid var(--linie); padding-top: 24px; margin: 0; }
-
-.zwei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
-.zwei > div { min-width: 0; }
-.zwei p { max-width: 36em; margin: 0 0 1em; }
-.noir, .notizen { border-top: 1px solid var(--linie); }
-#elise { border-top: 1px solid var(--linie); }
-
+/* Notizen */
 .liste { list-style: none; margin: 0; padding: 0; }
-.liste li { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--linie); flex-wrap: wrap; }
-.liste a { color: var(--nebel); text-decoration: none; font-family: var(--serif); font-size: 1.15rem; }
-.liste a:hover { color: var(--moos); }
-.liste span { color: var(--nebel-leise); font-size: .85rem; white-space: nowrap; }
+.liste li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-block: 16px; border-bottom: 1px solid var(--linie); }
+.liste a { font: 1.2rem/1.4 var(--buch); color: var(--papier); text-decoration: none; }
+.liste a:hover { color: var(--licht); }
+.liste span { color: var(--leise); font-size: .92rem; }
+.adresse { font: clamp(1.25rem, 3.4vw, 2rem)/1.3 var(--buch); }
 
-.kontakt { background: var(--grund-2); border-top: 1px solid var(--linie); }
-.kontakt p { color: var(--nebel-leise); max-width: 34em; }
+/* Unterseiten */
+.beitrag { padding-block: clamp(44px, 7vw, 88px); }
+.beitrag .schmal { max-width: calc(68ch + 2 * var(--rand)); }
+.beitrag h1 { font-size: clamp(2rem, 4.6vw, 3rem); margin-bottom: 28px; }
+.beitrag h2 { font-size: 1.5rem; margin: 44px 0 14px; }
+.beitrag .art, .beitrag .meta { color: var(--leise); font-size: .95rem; }
+.vers { font: 1.15rem/1.75 var(--buch); margin-bottom: 1.5em; }
+.blaettern { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linie); }
 
-.beitrag { padding-block: 64px 88px; }
-.beitrag h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 32px; text-wrap: balance; }
-.beitrag h2 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; margin: 36px 0 10px; }
-.beitrag p { margin: 0 0 1.1em; }
-.vers { font-family: var(--serif); font-size: 1.12rem; line-height: 1.75; }
-
-.fuss { border-top: 1px solid var(--linie); padding-block: 28px 40px; font-size: .88rem; color: var(--nebel-leise); }
-.fuss .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.fuss a { color: var(--nebel-leise); }
+.fuss { background: var(--tief); color: var(--leise); font-size: .92rem; padding-block: 32px; }
+.fuss .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; }
+.fuss a { color: var(--leise); }
 
 @media (max-width: 760px) {
-  body { font-size: 17px; }
-  section { padding-block: 48px; }
-  .einstieg { padding-block: 64px 56px; }
-  .neu-raster, .buch, .zwei { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .cover { width: 200px; }
+  .einstieg { align-items: start; min-height: 640px; }
+  .einstieg > img { width: 100%; object-position: 40% 100%; -webkit-mask-image: none; mask-image: none; }
+  .einstieg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(9 12 13 / .82) 0 48%, transparent 78%); }
+  .einstieg .wrap { z-index: 2; }
+  .einstieg .wrap { padding-block: 44px 300px; }
+  .neu .wrap, .zwei, .merkmale { grid-template-columns: minmax(0, 1fr); }
+  .buch { grid-template-columns: minmax(0, 1fr); }
+  .buch > img { width: 180px; }
+  .nav { gap: 0 18px; }
 }
-
-:root{color-scheme:dark}
-
-/* Ergänzungen: Porträt, Notizen, Blättern */
-.portraet { margin-top: 24px; width: 100%; max-width: 300px; aspect-ratio: 9 / 13; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); border-radius: 2px; }
-.beitrag .lead { margin-bottom: 32px; }
-.beitrag .art a { color: var(--moos); }
-.beitrag .liste { border-top: 1px solid var(--linie); }
-.beitrag .meta { margin-top: 24px; }
-.blaettern { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linie); font-size: .92rem; }
-.blaettern a { color: var(--nebel-leise); text-decoration: none; max-width: 22em; }
-.blaettern a:hover { color: var(--nebel); }
-@media (max-width: 760px) { .portraet { max-width: 220px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
