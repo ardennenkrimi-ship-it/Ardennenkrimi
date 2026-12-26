@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ardennenkrimi.com/</loc></url>
-  <url><loc>https://ardennenkrimi.com/blog/</loc></url>
-  <url><loc>https://ardennenkrimi.com/blog/grenzland-noir-steine-der-our</loc></url>
-  <url><loc>https://ardennenkrimi.com/blog/fruehlingsfenster</loc></url>
-  <url><loc>https://ardennenkrimi.com/blog/die-kraft-der-worte</loc></url>
-  <url><loc>https://ardennenkrimi.com/blog/willkommen</loc></url>
-  <url><loc>https://ardennenkrimi.com/impressum</loc></url>
-  <url><loc>https://ardennenkrimi.com/datenschutz</loc></url>
+  <url><loc>https://ardennenkrimi.com/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/buecher/rauhnacht-ueber-den-ardennen</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/buecher/schatten-ueber-der-our</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/buecher/schaduwen-over-de-our</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/buecher/asche-unserer-worte</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/buecher/der-abgleich</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/buecher/steine-der-our</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/blog/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/blog/grenzland-noir-steine-der-our</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/blog/fruehlingsfenster</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/blog/die-kraft-der-worte</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/blog/willkommen</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/impressum</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ardennenkrimi.com/datenschutz</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
