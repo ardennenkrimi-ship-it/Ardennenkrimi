@@ -92,6 +92,9 @@ blockquote { margin: 22px 0; max-width: 34em; font: italic 1.3rem/1.5 var(--buch
 .liste a:hover { color: var(--licht); }
 .liste span { color: var(--leise); font-size: .92rem; }
 .adresse { font: clamp(1.25rem, 3.4vw, 2rem)/1.3 var(--buch); }
+.kasten { margin-top: 40px; padding: 28px clamp(20px, 4vw, 36px) 32px; max-width: 62ch; background: var(--tief); border-top: 3px solid var(--licht); }
+.kasten h3 { font-size: 1.5rem; margin-bottom: 14px; }
+.kasten p { font-size: .98rem; }
 
 /* Unterseiten */
 .beitrag { padding-block: clamp(44px, 7vw, 88px); }
